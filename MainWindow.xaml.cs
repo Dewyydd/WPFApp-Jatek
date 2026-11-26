@@ -126,16 +126,6 @@ namespace Jatek
 
 
 
-            if (input.Name == GuessArtist.Name)
-            {
-                MessageBox.Show("YOU GUESSED RIGHT!");
-            }
-
-
-
-
-
-
             int memberKulonbseg = (input.MemberCount - GuessArtist.MemberCount);
             if (memberKulonbseg < 0) { memberKulonbseg *= -1; }
 
@@ -143,7 +133,7 @@ namespace Jatek
             {
                 GuessedArtistCountBorder.Background = GreenTile;
             }
-            else if (memberKulonbseg > 10)
+            else if (memberKulonbseg > 1)
             {
                 GuessedArtistCountBorder.Background = YellowTile;
             }
@@ -156,7 +146,7 @@ namespace Jatek
 
             if (input.Name == GuessArtist.Name)
             {
-                MessageBox.Show("YOU GUESSED RIGHT!");
+                MessageBox.Show("You guessed the artist!");
             }
         }
 
@@ -170,7 +160,7 @@ namespace Jatek
             }
             else 
             {
-                MessageBox.Show("Gatya", "Hiba");
+                MessageBox.Show("You must pick an arist.", "Hiba");
             }
         }
 

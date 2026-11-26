@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "/2wrsxYl7R4=",
+  "dgSpecHash": "zYFAbiRPJbw=",
   "success": true,
-  "projectFilePath": "C:\\Users\\peres\\Desktop\\Jatek\\Jatek.csproj",
+  "projectFilePath": "C:\\Users\\peres\\Desktop\\WPFApp-Jatek\\Jatek.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\peres\\.nuget\\packages\\bouncycastle.cryptography\\2.6.2\\bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "C:\\Users\\peres\\.nuget\\packages\\google.protobuf\\3.35.0\\google.protobuf.3.35.0.nupkg.sha512",
