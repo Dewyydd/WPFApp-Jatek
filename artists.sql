@@ -1,4 +1,5 @@
 CREATE DATABASE artistDb;
+USE artistDb;
 
 DROP TABLE IF EXISTS artists;
 

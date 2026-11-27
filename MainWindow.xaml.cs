@@ -1,5 +1,8 @@
 ﻿using Jatek.Models;
 using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.Metrics;
+using System.Reflection;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -22,9 +25,27 @@ namespace Jatek
     {
         public Context ctx = new Context(new DbContextOptionsBuilder().UseMySQL("server=localhost;port=3306;uid=root;pwd=;database=artistDb;").Options);
         public Artist GuessArtist = new Artist();
+        public Artist CorrectlyGuessed = new Artist() 
+        {
+            Id = null,
+            Name = null,
+            DebutYear = null,
+            MemberCount = null,
+            Genre = null,
+            Country = null,
+            Gender = null,
+            Popularity = null
+        };
+        private int roundCount = 0;
+
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void RoundCounterUpdate() 
+        {
+            RoundCounter.Content = $"{roundCount} of 10";
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -60,6 +81,9 @@ namespace Jatek
             if (input.Country == GuessArtist.Country)
             {
                 GuessedArtistCountryBorder.Background = GreenTile;
+                CorrectlyGuessed.Country = input.Country;
+                CorrectlyGuessedArtistCountry.Text = CorrectlyGuessed.Country;
+                CorrectlyGuessedCountryBorder.Background = GreenTile;
             }
             else
             {
@@ -70,6 +94,9 @@ namespace Jatek
             if (input.Gender == GuessArtist.Gender) 
             {
                 GuessedArtistGenderBorder.Background = GreenTile;
+                CorrectlyGuessed.Gender = input.Gender;
+                CorrectlyGuessedArtistGender.Text = CorrectlyGuessed.Gender;
+                CorrectlyGuessedGenderBorder.Background = GreenTile;
             }
             else
             {
@@ -79,6 +106,9 @@ namespace Jatek
             if (input.Genre == GuessArtist.Genre)
             {
                 GuessedArtistGenreBorder.Background = GreenTile;
+                CorrectlyGuessed.Genre = input.Genre;
+                CorrectlyGuessedArtistGenre.Text = CorrectlyGuessed.Genre;
+                CorrectlyGuessedGenreBorder.Background = GreenTile;
             }
             else
             {
@@ -89,16 +119,42 @@ namespace Jatek
 
 
 
-            int evKulonbseg = (input.DebutYear - GuessArtist.DebutYear);
+            int? evKulonbseg = (input.DebutYear - GuessArtist.DebutYear);
             if (evKulonbseg < 0) { evKulonbseg *= -1; }
 
             if (input.DebutYear == GuessArtist.DebutYear)
             {
                 GuessedArtistDebutBorder.Background = GreenTile;
+
+                CorrectlyGuessed.DebutYear = input.DebutYear;
+                CorrectlyGuessedArtistDebut.Text = input.DebutYear.ToString();
+                CorrectlyGuessedArtistDebutBorder.Background = GreenTile;
             }
-            else if (evKulonbseg > 3) 
+            else if (evKulonbseg <= 3) 
             {
                 GuessedArtistDebutBorder.Background = YellowTile;
+
+                if (CorrectlyGuessed.DebutYear != input.DebutYear)
+                {
+                    if (CorrectlyGuessed.DebutYear != null)
+                    {
+                        int? CorrectlyGuessedevKulonbseg = (CorrectlyGuessed.DebutYear - GuessArtist.DebutYear);
+                        if (CorrectlyGuessedevKulonbseg < 0) { CorrectlyGuessedevKulonbseg *= -1; }
+
+                        if (CorrectlyGuessedevKulonbseg > evKulonbseg)
+                        {
+                            CorrectlyGuessed.DebutYear = input.DebutYear;
+                            CorrectlyGuessedArtistDebut.Text = input.DebutYear.ToString();
+                            CorrectlyGuessedArtistDebutBorder.Background = YellowTile;
+                        }
+                    }
+                    else 
+                    {
+                        CorrectlyGuessed.DebutYear = input.DebutYear;
+                        CorrectlyGuessedArtistDebut.Text = input.DebutYear.ToString();
+                        CorrectlyGuessedArtistDebutBorder.Background = YellowTile;
+                    }
+                }
             }
             else
             {
@@ -108,16 +164,42 @@ namespace Jatek
 
 
 
-            int popularityKulonbseg = (input.Popularity - GuessArtist.Popularity);
+            int? popularityKulonbseg = (input.Popularity - GuessArtist.Popularity);
             if (popularityKulonbseg < 0) { popularityKulonbseg *= -1; }
 
             if (input.Popularity == GuessArtist.Popularity)
             {
                 GuessedArtistRatingBorder.Background = GreenTile;
+
+                CorrectlyGuessed.Popularity = input.Popularity;
+                CorrectlyGuessedArtistRating.Text = input.Popularity.ToString();
+                CorrectlyGuessedArtistRatingBorder.Background = GreenTile;
             }
-            else if (popularityKulonbseg > 10)
+            else if (popularityKulonbseg <= 10)
             {
                 GuessedArtistRatingBorder.Background = YellowTile;
+
+                if (CorrectlyGuessed.Popularity != input.Popularity)
+                {
+                    if (CorrectlyGuessed.Popularity != null)
+                    {
+                        int? CorrectlyGuessedpopularityKulonbseg = (CorrectlyGuessed.Popularity - GuessArtist.Popularity);
+                        if (CorrectlyGuessedpopularityKulonbseg < 0) { CorrectlyGuessedpopularityKulonbseg *= -1; }
+
+                        if (CorrectlyGuessedpopularityKulonbseg > popularityKulonbseg)
+                        {
+                            CorrectlyGuessed.Popularity = input.Popularity;
+                            CorrectlyGuessedArtistRating.Text = input.Popularity.ToString();
+                            CorrectlyGuessedArtistRatingBorder.Background = YellowTile;
+                        }
+                    }
+                    else
+                    {
+                        CorrectlyGuessed.Popularity = input.Popularity;
+                        CorrectlyGuessedArtistRating.Text = input.Popularity.ToString();
+                        CorrectlyGuessedArtistRatingBorder.Background = YellowTile;
+                    }
+                }
             }
             else
             {
@@ -126,16 +208,43 @@ namespace Jatek
 
 
 
-            int memberKulonbseg = (input.MemberCount - GuessArtist.MemberCount);
+            int? memberKulonbseg = (input.MemberCount - GuessArtist.MemberCount);
             if (memberKulonbseg < 0) { memberKulonbseg *= -1; }
 
             if (input.MemberCount == GuessArtist.MemberCount)
             {
                 GuessedArtistCountBorder.Background = GreenTile;
+
+                CorrectlyGuessed.MemberCount = input.MemberCount;
+                CorrectlyGuessedArtistCount.Text = input.MemberCount.ToString();
+                CorrectlyGuessedArtistCountBorder.Background = GreenTile;
             }
-            else if (memberKulonbseg > 1)
+            else if (memberKulonbseg <= 1)
             {
                 GuessedArtistCountBorder.Background = YellowTile;
+
+
+                if (CorrectlyGuessed.MemberCount != input.MemberCount) 
+                {
+                    if (CorrectlyGuessed.MemberCount != null)
+                    {
+                        int? CorrectlyGuessedmemberKulonbseg = (CorrectlyGuessed.MemberCount - GuessArtist.MemberCount);
+                        if (CorrectlyGuessedmemberKulonbseg < 0) { CorrectlyGuessedmemberKulonbseg *= -1; }
+
+                        if (CorrectlyGuessedmemberKulonbseg > memberKulonbseg) 
+                        {
+                            CorrectlyGuessed.MemberCount = input.MemberCount;
+                            CorrectlyGuessedArtistCount.Text = input.MemberCount.ToString();
+                            CorrectlyGuessedArtistCountBorder.Background = YellowTile;
+                        }
+                    }
+                    else
+                    {
+                        CorrectlyGuessed.MemberCount = input.MemberCount;
+                        CorrectlyGuessedArtistCount.Text = input.MemberCount.ToString();
+                        CorrectlyGuessedArtistCountBorder.Background = YellowTile;
+                    }
+                }
             }
             else
             {
@@ -147,6 +256,11 @@ namespace Jatek
             if (input.Name == GuessArtist.Name)
             {
                 MessageBox.Show("You guessed the artist!");
+                StartButton.IsEnabled = false;
+                GuessButton.IsEnabled = false;
+                GuessSearchBox.IsEnabled = false;
+                GuessComboBox.IsEnabled = false;
+                return;
             }
         }
 
@@ -155,7 +269,18 @@ namespace Jatek
 
             if (GuessSearchBox.Text != null && GuessComboBox.SelectedItem != null)
             {
-                GuessGrid.Visibility = Visibility.Visible;
+                if (GuessGrid.Visibility != Visibility.Visible) { GuessGrid.Visibility = Visibility.Visible; }
+                roundCount++;
+                if (roundCount == 11) 
+                {
+                    MessageBox.Show($"Out of guesses. Correct Answer: {GuessArtist.Name}");
+                    StartButton.IsEnabled = false;
+                    GuessButton.IsEnabled = false;
+                    GuessSearchBox.IsEnabled = false;
+                    GuessComboBox.IsEnabled = false;
+                    return;
+                }
+                RoundCounterUpdate();
                 Kitoltes(ctx.ArtistList.Where(x => x.Name == GuessComboBox.SelectedItem.ToString()).FirstOrDefault());
             }
             else 
@@ -172,8 +297,11 @@ namespace Jatek
             GuessComboBox.IsEnabled = true;
 
             Random random = new Random();
-            int randId = random.Next(1, ctx.ArtistList.Max(x=> x.Id)+1);
+            int randId = random.Next(1, (int)(ctx.ArtistList.Max(x=> x.Id) + 1));
             GuessArtist = ctx.ArtistList.Where(x => x.Id == randId).FirstOrDefault();
+
+            RoundCounter.Visibility = Visibility.Visible;
+            RoundCounterUpdate();
 
             MessageBox.Show(GuessArtist.Name);
         }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Jatek")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1ff74817ef6d91ed5d91a5908047c229bd1df8e5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b06e6c45ec3bc5a2416b678cdb6bc11eca302d80")]
 [assembly: System.Reflection.AssemblyProductAttribute("Jatek")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Jatek")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
