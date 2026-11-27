@@ -303,7 +303,7 @@ namespace Jatek
             RoundCounter.Visibility = Visibility.Visible;
             RoundCounterUpdate();
 
-            MessageBox.Show(GuessArtist.Name);
+            //MessageBox.Show(GuessArtist.Name);
         }
     }
 }
