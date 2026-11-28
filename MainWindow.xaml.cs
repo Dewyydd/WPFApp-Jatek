@@ -262,6 +262,8 @@ namespace Jatek
                 GuessComboBox.IsEnabled = false;
                 return;
             }
+
+            GuessComboBox.Items.Remove(GuessArtist.Name);
         }
 
         private void GuessButton_Click(object sender, RoutedEventArgs e)
@@ -271,7 +273,9 @@ namespace Jatek
             {
                 if (GuessGrid.Visibility != Visibility.Visible) { GuessGrid.Visibility = Visibility.Visible; }
                 roundCount++;
-                if (roundCount == 11) 
+                RoundCounterUpdate();
+                Kitoltes(ctx.ArtistList.Where(x => x.Name == GuessComboBox.SelectedItem.ToString()).FirstOrDefault());
+                if (roundCount >= 10)
                 {
                     MessageBox.Show($"Out of guesses. Correct Answer: {GuessArtist.Name}");
                     StartButton.IsEnabled = false;
@@ -280,8 +284,6 @@ namespace Jatek
                     GuessComboBox.IsEnabled = false;
                     return;
                 }
-                RoundCounterUpdate();
-                Kitoltes(ctx.ArtistList.Where(x => x.Name == GuessComboBox.SelectedItem.ToString()).FirstOrDefault());
             }
             else 
             {
@@ -297,8 +299,8 @@ namespace Jatek
             GuessComboBox.IsEnabled = true;
 
             Random random = new Random();
-            int randId = random.Next(1, (int)(ctx.ArtistList.Max(x=> x.Id) + 1));
-            GuessArtist = ctx.ArtistList.Where(x => x.Id == randId).FirstOrDefault();
+            var count = ctx.ArtistList.Count();
+            GuessArtist = ctx.ArtistList.OrderBy(x => x.Id).Skip(random.Next(count)).First();
 
             RoundCounter.Visibility = Visibility.Visible;
             RoundCounterUpdate();
