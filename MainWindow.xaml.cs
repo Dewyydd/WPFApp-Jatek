@@ -36,7 +36,10 @@ namespace Jatek
             Gender = null,
             Popularity = null
         };
-        private int roundCount = 0;
+
+        public List<string> GuessedArtistsList = new List<string>();
+
+        private int roundCount = 1;
 
         public MainWindow()
         {
@@ -263,7 +266,9 @@ namespace Jatek
                 return;
             }
 
-            GuessComboBox.Items.Remove(GuessArtist.Name);
+            GuessSearchBox.Text = "";
+            GuessComboBox.SelectedIndex = -1;
+            GuessedArtistsList.Add(input.Name);
         }
 
         private void GuessButton_Click(object sender, RoutedEventArgs e)
@@ -271,23 +276,37 @@ namespace Jatek
 
             if (GuessSearchBox.Text != null && GuessComboBox.SelectedItem != null)
             {
-                if (GuessGrid.Visibility != Visibility.Visible) { GuessGrid.Visibility = Visibility.Visible; }
-                roundCount++;
-                RoundCounterUpdate();
-                Kitoltes(ctx.ArtistList.Where(x => x.Name == GuessComboBox.SelectedItem.ToString()).FirstOrDefault());
-                if (roundCount >= 10)
+                if (GuessedArtistsList.Contains(GuessComboBox.SelectedItem.ToString()))
                 {
-                    MessageBox.Show($"Out of guesses. Correct Answer: {GuessArtist.Name}");
-                    StartButton.IsEnabled = false;
-                    GuessButton.IsEnabled = false;
-                    GuessSearchBox.IsEnabled = false;
-                    GuessComboBox.IsEnabled = false;
-                    return;
+                    MessageBox.Show("You have already tried this artist.", "Error");
+                } 
+                else 
+                {
+                    if (GuessGrid.Visibility != Visibility.Visible) { GuessGrid.Visibility = Visibility.Visible; }
+                    Kitoltes(ctx.ArtistList.Where(x => x.Name == GuessComboBox.SelectedItem.ToString()).FirstOrDefault());
+
+                    if (!GuessButton.IsEnabled)
+                    {
+                        return;
+                    }
+
+                    if (roundCount >= 10)
+                    {
+                        MessageBox.Show($"Out of guesses. Correct Answer: {GuessArtist.Name}");
+                        StartButton.IsEnabled = false;
+                        GuessButton.IsEnabled = false;
+                        GuessSearchBox.IsEnabled = false;
+                        GuessComboBox.IsEnabled = false;
+                        return;
+                    }
+
+                    roundCount++;
+                    RoundCounterUpdate();
                 }
             }
             else 
             {
-                MessageBox.Show("You must pick an arist.", "Hiba");
+                MessageBox.Show("You must pick an arist.", "Error");
             }
         }
 
@@ -305,7 +324,7 @@ namespace Jatek
             RoundCounter.Visibility = Visibility.Visible;
             RoundCounterUpdate();
 
-            //MessageBox.Show(GuessArtist.Name);
+            MessageBox.Show(GuessArtist.Name);
         }
     }
 }
